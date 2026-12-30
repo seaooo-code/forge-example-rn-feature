@@ -1,0 +1,43 @@
+{
+  "name": "forge-example-rn-feature",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public React Native Feature module example for Forge",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seaooo-code/forge-example-rn-feature.git"
+  },
+  "bugs": {
+    "url": "https://github.com/seaooo-code/forge-example-rn-feature/issues"
+  },
+  "homepage": "https://github.com/seaooo-code/forge-example-rn-feature#readme",
+  "type": "module",
+  "engines": {
+    "node": ">=22.11.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-native": "0.85.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native-community/cli-platform-android": "20.2.0",
+    "@react-native-community/cli-platform-ios": "20.2.0",
+    "@react-native/babel-preset": "0.85.3",
+    "@react-native/metro-config": "0.85.3",
+    "@react-native/typescript-config": "0.85.3",
+    "@types/node": "^22.10.0",
+    "@types/jest": "^29.5.13",
+    "@types/react": "^19.2.0",
+    "typescript": "^5.8.3"
+  }
+}

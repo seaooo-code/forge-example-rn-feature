@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [android, ios]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the real Common example
+        uses: actions/checkout@v4
+        with:
+          path: forge-example-rn-common
+          repository: seaooo-code/forge-example-rn-common
+      - uses: actions/setup-node@v4
+        with:
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            forge-example-rn-common/package-lock.json
+          node-version: 22.11.0
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - name: Build the real Common artifact
+        working-directory: forge-example-rn-common
+        run: |
+          npm ci
+          npm run build -- --platform ${{ matrix.platform }}
+      - name: Inject the Common artifact as Forge would
+        run: |
+          runtime=$(jq -r .runtimeVersion forge-example-rn-common/dist/forge.json)
+          mkdir -p ".forge/deps/common/$runtime/${{ matrix.platform }}"
+          cp "forge-example-rn-common/dist/${{ matrix.platform }}/common.json" \
+            ".forge/deps/common/$runtime/${{ matrix.platform }}/common.json"
+      - name: Build the Forge container artifact
+        run: |
+          docker build \
+            --build-arg FORGE_BUILD_ID=github-actions \
+            --build-arg FORGE_MODULE_ID=forge-example-rn-feature \
+            --build-arg FORGE_PLATFORMS=${{ matrix.platform }} \
+            --output type=local,dest=./docker-output \
+            .
+      - name: Verify the container output
+        run: |
+          test -f docker-output/forge.json
+          test -f docker-output/${{ matrix.platform }}/common.json
+          test -f docker-output/${{ matrix.platform }}/index.${{ matrix.platform }}.bundle

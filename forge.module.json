@@ -1,0 +1,7 @@
+{
+  "componentName": "ForgeFeatureExample",
+  "runtimeVersion": "rn-0.85.3",
+  "requires": {
+    "commonApi": 1
+  }
+}
