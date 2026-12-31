@@ -17,13 +17,13 @@ jobs:
         platform: [android, ios]
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Check out the real Common example
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: forge-example-rn-common
           repository: seaooo-code/forge-example-rn-common
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           cache: npm
           cache-dependency-path: |
