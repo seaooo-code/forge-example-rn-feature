@@ -17,11 +17,11 @@ ENV FORGE_BRANCH=$FORGE_BRANCH \
     FORGE_MODULE_ID=$FORGE_MODULE_ID \
     FORGE_PLATFORMS=$FORGE_PLATFORMS
 
-WORKDIR /src
+WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
 FROM scratch
-COPY --from=build /src/dist/ /
+COPY --from=build /app/dist/ /
