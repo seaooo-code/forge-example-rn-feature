@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/seaooo-code/forge-example-rn-feature/security/advisories/new
+    about: Privately report an unpatched vulnerability
+  - name: Support policy
+    url: https://github.com/seaooo-code/forge-example-rn-feature/blob/main/SUPPORT.md
+    about: Check the public support scope before opening an issue
